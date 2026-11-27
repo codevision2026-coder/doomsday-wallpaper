@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Doomsday Clock</title>
+<style>
+  html, body { margin:0; padding:0; width:100%; height:100%; overflow:hidden; background:#000; }
+  #wrap { position:fixed; inset:0; overflow:hidden; pointer-events:none; }
+  /* 16:9 player scaled to COVER the whole screen, a little extra zoom hides YouTube's title bar */
+  #player {
+    position:absolute; top:50%; left:50%;
+    width:max(100vw, 177.78vh); height:max(100vh, 56.25vw);
+    transform:translate(-50%,-50%) scale(1.12);
+    border:0;
+  }
+</style>
+</head>
+<body>
+<div id="wrap"><div id="player"></div></div>
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+  var VIDEO_ID = "f17J3AXVK5w";
+  var player;
+  function onYouTubeIframeAPIReady() {
+    player = new YT.Player("player", {
+      videoId: VIDEO_ID,
+      host: "https://www.youtube.com",
+      playerVars: { autoplay:1, mute:1, controls:0, disablekb:1, fs:0, rel:0,
+                    modestbranding:1, iv_load_policy:3, playsinline:1, vq:"hd2160" },
+      events: {
+        onReady: function(e){ e.target.mute(); e.target.setPlaybackQuality("highres"); e.target.playVideo(); },
+        onStateChange: function(e){
+          if (e.data === YT.PlayerState.PLAYING) e.target.setPlaybackQuality("highres");
+          if (e.data === YT.PlayerState.ENDED || e.data === YT.PlayerState.PAUSED) e.target.playVideo();
+        },
+        onError: function(){ setTimeout(function(){ location.reload(); }, 15000); }
+      }
+    });
+  }
+  // keep it live: reload every 6 hours so the stream never drifts or stalls
+  setTimeout(function(){ location.reload(); }, 6*60*60*1000);
+</script>
+</body>
+</html>
