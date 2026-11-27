@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Doomsday Clock (Mobile)</title>
+<style>
+  html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;
+    background:radial-gradient(ellipse at 55% 40%,#13260f 0%,#071006 45%,#000 80%);}
+  #wrap{position:fixed;inset:0;overflow:hidden;pointer-events:none;}
+  /* zoom the 16:9 stream so the countdown spans the phone width */
+  #box{position:absolute;left:50%;top:50%;
+    width:180vw;height:calc(180vw * 9 / 16);transform:translate(-50%,-50%);}
+  #player{position:absolute;inset:0;width:100%;height:100%;border:0;transform:scale(1.04);}
+  /* soft fade at top and bottom so the band blends into the background */
+  #box::before,#box::after{content:"";position:absolute;left:0;right:0;height:22%;z-index:2;}
+  #box::before{top:-1px;background:linear-gradient(#071006,rgba(7,16,6,0));}
+  #box::after{bottom:-1px;background:linear-gradient(rgba(0,0,0,0),#000);}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="box"><div id="player"></div></div></div>
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+  var player;
+  function onYouTubeIframeAPIReady(){
+    player=new YT.Player("player",{videoId:"f17J3AXVK5w",host:"https://www.youtube.com",
+      playerVars:{autoplay:1,mute:1,controls:0,disablekb:1,fs:0,rel:0,modestbranding:1,iv_load_policy:3,playsinline:1},
+      events:{
+        onReady:function(e){e.target.mute();e.target.playVideo();},
+        onStateChange:function(e){if(e.data===YT.PlayerState.ENDED||e.data===YT.PlayerState.PAUSED)e.target.playVideo();},
+        onError:function(){setTimeout(function(){location.reload();},15000);}
+      }});
+  }
+  setTimeout(function(){location.reload();},6*60*60*1000);
+</script>
+</body>
+</html>
